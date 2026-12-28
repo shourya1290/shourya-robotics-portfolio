@@ -3,98 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shourya Aggarwal — Robotics &amp; Automotive Engineering Portfolio</title>
+<title>Shourya Aggarwal — Engineering Notes &amp; Projects</title>
 <style>
   :root {
-    --bg: #0b111b;
-    --card: #121c2c;
-    --border: #223249;
-    --text: #e6edf5;
-    --muted: #93a4bc;
-    --accent: #38bdf8;
-    --accent2: #0f2a4a;
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --ink: #1e242b;
+    --muted: #58626d;
+    --rule: #d8d3c8;
+    --accent: #0f2a4a;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
-    color: var(--text);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.5;
   }
   header {
-    border-bottom: 1px solid var(--border);
-    background: linear-gradient(180deg, #101b2e 0%, #0b111b 100%);
-    padding: 40px 24px 32px;
-    text-align: center;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 40px 22px 24px;
+    border-bottom: 1.5px solid var(--rule);
   }
-  h1 { margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: 0.04em; }
-  .sub { color: var(--accent); font-weight: 600; font-size: 0.98rem; margin-bottom: 10px; }
-  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
-  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .btn {
-    display: inline-block;
-    padding: 9px 16px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.88rem;
-    border: 1px solid var(--border);
-    color: var(--text);
-    background: #162235;
-  }
-  .btn.primary { background: #0284c7; border-color: #0284c7; color: #fff; }
-  .btn:hover { filter: brightness(1.12); }
-  main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-  .chip {
-    background: var(--card);
-    border: 1px solid var(--border);
+  h1 { margin: 0 0 4px; font-size: 1.9rem; letter-spacing: -0.02em; color: var(--accent); }
+  .lead { color: var(--muted); font-size: 0.96rem; margin: 0 0 14px; max-width: 68ch; }
+  .links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9rem; }
+  .links a { color: var(--accent); text-decoration: none; border-bottom: 1px solid #9ab0c7; padding-bottom: 1px; font-weight: 600; }
+  .links a:hover { border-bottom-color: var(--accent); }
+  main { max-width: 1080px; margin: 0 auto; padding: 26px 22px 64px; }
+  h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--muted);
-    padding: 6px 13px;
-    border-radius: 999px;
+    margin: 26px 0 12px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 5px;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .chip {
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    padding: 5px 12px;
+    border-radius: 4px;
     font-size: 0.82rem;
     cursor: pointer;
     font-weight: 600;
   }
-  .chip.active, .chip:hover { background: #0284c7; border-color: #0284c7; color: #fff; }
+  .chip.active, .chip:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
     gap: 18px;
   }
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
   }
+  .card:hover { border-color: var(--accent); }
   .card img {
     width: 100%;
-    height: 195px;
+    height: 185px;
     object-fit: cover;
-    background: #080d14;
     display: block;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--rule);
+    background: #14191f;
   }
-  .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
-  .tag {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 4px;
+  .card-body { padding: 13px 15px 15px; display: flex; flex-direction: column; flex: 1; }
+  .meta { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.0rem; color: var(--accent); }
+  .card p { margin: 0 0 10px; font-size: 0.86rem; color: #36404a; flex: 1; }
+  .note { font-size: 0.78rem; color: var(--muted); border-top: 1px solid #ebe7de; padding-top: 7px; }
+  dialog {
+    max-width: 920px;
+    width: 94vw;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 0;
+    background: var(--surface);
+    color: var(--ink);
   }
-  .card h3 { margin: 0 0 6px; font-size: 1.05rem; color: #fff; }
-  .card p { margin: 0 0 10px; font-size: 0.87rem; color: var(--muted); flex: 1; }
-  .stack { font-size: 0.78rem; color: #b7c6d9; border-top: 1px solid var(--border); padding-top: 8px; }
+  dialog::backdrop { background: rgba(15, 25, 38, 0.72); }
+  .modal-img { width: 100%; max-height: 64vh; object-fit: contain; background: #0e1318; display: block; }
+  .modal-body { padding: 16px 20px 20px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .close-btn {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 4px;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
   footer {
-    text-align: center;
-    padding: 24px;
-    border-top: 1px solid var(--border);
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 22px 42px;
+    border-top: 1px solid var(--rule);
     color: var(--muted);
     font-size: 0.82rem;
   }
@@ -102,143 +118,158 @@
 </head>
 <body>
 <header>
-  <h1>SHOURYA AGGARWAL</h1>
-  <div class="sub">Robotics, Systems Integration &amp; Automotive Design Engineer</div>
-  <div class="meta">USAR, GGSIPU (CGPA 8.51, Expected May 2029) · Lead Designer — Formula Student Car Society (BAJA 2027 &amp; SUPRA 2028)</div>
-  <div class="btns">
-    <a class="btn primary" href="docs/Shourya_Aggarwal_Resume_1Page.pdf">1-Page Resume (PDF)</a>
-    <a class="btn" href="docs/Shourya_Aggarwal_CV_Detailed.pdf">Detailed CV (PDF)</a>
-    <a class="btn" href="mailto:shouryaagg39@gmail.com">shouryaagg39@gmail.com</a>
-    <a class="btn" href="https://www.linkedin.com/in/shourya-aggarwal-0485ab378/">LinkedIn</a>
-    <a class="btn" href="https://github.com/shourya1290">GitHub</a>
-  </div>
+  <h1>Shourya Aggarwal</h1>
+  <p class="lead">B.Tech Automation &amp; Robotics, USAR (GGSIPU), Class of 2029. Lead Designer at the Formula Student Car Society (BAJA SAEINDIA 2027 &amp; SUPRA SAEINDIA 2028). Notes and captures from my CAD, simulation, embedded hardware, and control projects.</p>
+  <nav class="links">
+    <a href="docs/Shourya_Aggarwal_Resume_1Page.pdf">Resume (PDF)</a>
+    <a href="docs/Shourya_Aggarwal_CV_Detailed.pdf">Detailed CV (PDF)</a>
+    <a href="README.md">README / Notes</a>
+    <a href="mailto:shouryaagg39@gmail.com">shouryaagg39@gmail.com</a>
+    <a href="https://www.linkedin.com/in/shourya-aggarwal-0485ab378/">LinkedIn</a>
+    <a href="https://github.com/shourya1290">GitHub</a>
+  </nav>
 </header>
 <main>
   <div class="filters" id="filters">
-    <button class="chip active" data-cat="all">All Projects (12)</button>
-    <button class="chip" data-cat="auto">Automotive &amp; CAD</button>
+    <button class="chip active" data-cat="all">All (12)</button>
+    <button class="chip" data-cat="auto">Vehicle Design</button>
     <button class="chip" data-cat="robotics">Robotics &amp; Sim</button>
-    <button class="chip" data-cat="ml">ML &amp; RL</button>
-    <button class="chip" data-cat="semiconductor">Semiconductor</button>
+    <button class="chip" data-cat="ml">Control &amp; ML</button>
+    <button class="chip" data-cat="process">Process Sim</button>
   </div>
   <div class="grid" id="grid"></div>
 </main>
 <footer>
-  Every screenshot is a verified capture from real local builds &amp; simulations · Zero fabricated metrics · Hosted-ready static portal for GitHub Pages.
+  Click any card to inspect the full-size capture and current limitations.
 </footer>
+
+<dialog id="modal">
+  <img id="m-img" class="modal-img" alt="">
+  <div class="modal-body">
+    <div class="modal-head">
+      <h3 id="m-title" style="margin:0;color:#0f2a4a;"></h3>
+      <button class="close-btn" id="m-close">Close</button>
+    </div>
+    <p id="m-desc" style="margin:8px 0 6px;font-size:0.9rem;color:#36404a;"></p>
+    <p id="m-status" style="margin:0;font-size:0.82rem;color:#58626d;"></p>
+  </div>
+</dialog>
+
 <script>
 const PROJECTS = [
   {
-    cat: 'auto',
-    tag: 'Automotive · Active 2027 Focus',
+    cat: 'auto', tier: 'Flagship · Active 2027',
     title: 'BAJA SAEINDIA 2027 (mBAJA 4WD)',
     img: 'screenshots/baja-sae/baja_live_01_hero.png',
-    desc: '4130 Chromoly roll cage (43.8 kg), 23-subassembly parametric master, 70 Fusion joints / 11 motion links, 101.1 mm wheel travel, clashes cut 462 → 29, 4WD GX430T + CVTech CVT + 2-stage spur gearbox.',
-    stack: 'Fusion 360 · 4WD Packaging · Double-Wishbone · Three.js'
+    desc: '4130 Chromoly roll cage (43.8 kg CAD), 23-subassembly master layout, 70 Fusion joints / 11 motion links, 101.1 mm wheel travel, GX430T + CVTech CVT + custom 2-stage spur gearbox.',
+    status: 'CAD/analytical stage. 29 minor fastener/fit clearance pairs still open; no FEA sign-off or physical weldment yet.'
   },
   {
-    cat: 'auto',
-    tag: 'Automotive · 2028 Target',
+    cat: 'auto', tier: 'Flagship · 2028 Target',
     title: 'SUPRA SAEINDIA 2028 (IC600 Aero)',
     img: 'screenshots/fsae-live/live-01-main.png',
-    desc: '8-subsystem, 735-part digital twin (217.5 kg dry target, CBR600RR 71 kW), 14-DOF & QSS validation (0.05% energy error, 63.35° tilt), analytical aero (CL·A = 2.81 m²), MuJoCo MJCF/URDF export.',
-    stack: 'Fusion 360 · 14-DOF Dynamics · MuJoCo · URDF'
+    desc: '8-subsystem, 735-part vehicle assembly (217.5 kg dry target, CBR600RR 71 kW), 14-DOF & QSS dynamics validation (0.05% energy error, 63.35° tilt), exported to MuJoCo MJCF and URDF.',
+    status: 'Analytical aero map (CL·A = 2.81 m²) pending 3D CFD validation.'
   },
   {
-    cat: 'robotics',
-    tag: 'Industrial Robotics',
-    title: 'RoboForge 2.0 — Multi-Vendor Studio',
-    img: 'screenshots/hermes-agent-lab/live-01-roboforge20.png',
-    desc: 'Spawn, teach, and program multiple articulated industrial robots simultaneously (KUKA, Yaskawa/Motoman, ABB, Fanuc, Franka, UR5e; 25 open-source models) with Web Worker kinematics.',
-    stack: 'React · TypeScript · Three.js · Web Workers'
-  },
-  {
-    cat: 'robotics',
-    tag: 'SLAM · IK · Swarm Logistics',
+    cat: 'robotics', tier: 'Flagship · TypeScript Monorepo',
     title: 'RoboLab Suite (Atlas · Nexus · FleetHive 3D)',
     img: 'screenshots/robolab-suite/live-03-hive.png',
-    desc: 'Atlas 2D/3D LiDAR SLAM (log-odds, Joseph-form EKF, MCL), Nexus 6-DOF (DLS IK, RRT*, G-Code/URScript export), and FleetHive 3D multi-AMR swarm engine (4D Space-Time A*, ISO 3691-4).',
-    stack: 'TypeScript Monorepo · Three.js · Canvas 2D · Vitest'
+    desc: 'Atlas 2D/3D LiDAR SLAM (log-odds, EKF, MCL), Nexus 6-DOF (DLS IK, RRT*, G-Code/URScript export), and FleetHive 3D multi-AMR scheduling (4D Space-Time A*, ISO 3691-4 zones).',
+    status: 'Browser simulator with Vitest unit checks; code repo currently private.'
   },
   {
-    cat: 'robotics',
-    tag: '3D Robotic Lab · ROS 2',
+    cat: 'robotics', tier: 'Flagship · ROS 2 Jazzy',
     title: 'Datum Robotics (Legs & Arm Bench)',
     img: 'screenshots/datum-robotics/live-01-legs-lab.png',
-    desc: 'Hex-18, Quad-12, Bip-14 humanoid (ZMP preview control, Bézier gaits) & Kestrel-4/5/6, SCARA arms backed by shared URDFs, Rapier3D physics, and ROS 2 Jazzy rosbridge parity tests.',
-    stack: 'Three.js · Rapier3D · URDF · ROS 2 Jazzy'
+    desc: 'Hex-18, Quad-12, Bip-14 humanoid (ZMP preview control, Bézier gaits) and Kestrel-4/5/6, SCARA arms sharing URDFs with a ROS 2 Jazzy rosbridge workspace.',
+    status: 'Kinematic joint drive in browser; Rapier3D handles world collisions and ragdoll falls.'
   },
   {
-    cat: 'robotics',
-    tag: 'Multi-Robot Autonomy',
-    title: 'Robot Playground',
-    img: 'screenshots/robot-playground/live-03-warehouse-amr.png',
-    desc: '4 distinct robots (Squarobot, Home Cleaner, Mecanum Warehouse AMR, Ackermann Delivery Rover) with live 10 Hz LiDAR raycasting, SLAM occupancy mapping, odometry drift, and A* autopilot.',
-    stack: 'React · TypeScript · Canvas 2D · WebSockets · Python'
+    cat: 'ml', tier: 'Flagship · PyTorch / RL',
+    title: 'Powered Rocket Landing (PPO vs. CEM vs. PD)',
+    img: 'screenshots/rocket-landing-rl/sweeps.png',
+    desc: '3-DOF booster landing benchmark over 30,000 test episodes: PPO 99.4–99.99% landed, CEM 99.1–99.8% (20–30% less fuel), val-tuned PD 25.2%.',
+    status: 'Planar 3-DOF sim only. PD lacked gain scheduling around the 40% throttle deadband; PPO burns more fuel than CEM.'
   },
   {
-    cat: 'robotics',
-    tag: 'WASM Physics · 1000 Hz',
+    cat: 'robotics', tier: 'Industrial Studio',
+    title: 'RoboForge 2.0',
+    img: 'screenshots/roboforge/live-01-roboforge20.png',
+    desc: 'Spawn, teach waypoints, and program multiple articulated industrial robots simultaneously (KUKA, Yaskawa/Motoman, ABB, Fanuc, Franka, UR5e; 25 open-source models).',
+    status: 'Uses open-source OEM arm meshes with Web Worker kinematics.'
+  },
+  {
+    cat: 'robotics', tier: 'WASM Physics · 1000 Hz',
     title: 'MuJoCo 3D Lab',
     img: 'screenshots/mujoco-lab/live-01-line-follower.png',
-    desc: 'Browser-native 1000 Hz @mujoco/mujoco WASM worker (~1.01× RTF) running a 3D Adaptive PID Line Follower and 3D LSRB Line Maze Solver with zero backend latency.',
-    stack: 'MuJoCo WASM · Web Workers · Three.js · TypeScript'
+    desc: 'Browser-native 1000 Hz @mujoco/mujoco WASM worker running a 3D PID Line Follower and 3D LSRB Line Maze Solver.',
+    status: 'Runs fully client-side (~1.01× real-time factor).'
   },
   {
-    cat: 'robotics',
-    tag: 'Control & Search · 240 Hz',
+    cat: 'robotics', tier: 'Control & Search · 240 Hz',
     title: 'Line Follower Lab & Maze Solver Lab',
     img: 'screenshots/robot-labs/line-follower.png',
-    desc: 'Zero-backend 240 Hz simulators: Catmull-Rom tracks, PID auto-tune, tire slip, B1 Line Maze (L/S/R/B folding), and B2 Micromouse (Flood Fill, DFS, A* with noise & encoder drift).',
-    stack: 'TypeScript · Canvas 2D · Web Workers · Playwright'
+    desc: '240 Hz TypeScript simulators: Catmull-Rom tracks, PID auto-tune, tire slip, B1 Line Maze (L/S/R/B folding), and B2 Micromouse (Flood Fill, DFS, A*).',
+    status: 'Client-side simulator matching physical Arduino/Pico W builds.'
   },
   {
-    cat: 'robotics',
-    tag: 'Autonomous Navigation',
+    cat: 'robotics', tier: 'Multi-Robot 2D',
+    title: 'Robot Playground',
+    img: 'screenshots/robot-playground/live-03-warehouse-amr.png',
+    desc: 'Diff-drive, cleaner coverage, Mecanum warehouse AMR, and Ackermann delivery rover with 10 Hz LiDAR raycasting, occupancy mapping, and A* autopilot.',
+    status: 'Python WebSocket backend snapshot (not publicly hosted).'
+  },
+  {
+    cat: 'robotics', tier: 'Navigation Sim',
     title: 'ARES-6 Mars Rover Lab',
     img: 'screenshots/mars-rover-sim/live-01-main.png',
-    desc: 'C1 Martian heightfield, 6-wheel rocker-bogie kinematics, 128×128 weighted A* w/ Chaikin smoothing, occlusion-checked NavCam raycaster (FPV/BBox/Seg/Depth), and 1,200 Wh power model.',
-    stack: 'React 19 · R3F · Three.js · TypeScript'
+    desc: 'Martian heightfield, 6-wheel rocker-bogie kinematics, weighted A* with Chaikin smoothing, geometric NavCam views (FPV/BBox/Seg/Depth), and 1,200 Wh power model.',
+    status: 'Kinematic contact model; NavCam detections are geometric raycast heuristics, not ML.'
   },
   {
-    cat: 'semiconductor',
-    tag: '3D Process Simulation',
+    cat: 'process', tier: 'Educational 3D',
     title: 'LithoForge Lab',
     img: 'screenshots/lithoforge/live-01-main.png',
-    desc: 'Interactive 9-stage wafer-to-package 3D semiconductor fabrication simulator (deposition, photolithography, etch, doping, M1–M3 interconnects, dicing, 8×8 packaging) w/ RFC 6455 WS bridge.',
-    stack: 'React · Three.js · TypeScript · WebSockets'
+    desc: '9-stage wafer-to-package 3D semiconductor fabrication walkthrough (deposition, lithography, etch, doping, M1–M3 interconnects, dicing, 8×8 packaging).',
+    status: 'Conceptual compressed-scale learning model.'
   },
   {
-    cat: 'ml',
-    tag: 'Reinforcement Learning',
-    title: 'Rocket Landing RL (PPO vs. CEM vs. PD)',
-    img: 'screenshots/rocket-landing-rl/sweeps.png',
-    desc: '30,000 sealed Monte Carlo episodes on 3-DOF booster landing under L2 disturbances: PPO 99.4–99.99% landed, CEM 99.1–99.8% (20–30% less fuel), vs. 25.2% val-tuned Classical PD.',
-    stack: 'Python · PyTorch · Stable-Baselines3 · Three.js'
-  },
-  {
-    cat: 'ml',
-    tag: 'Deep Learning · Computer Vision',
+    cat: 'ml', tier: 'Learning Project · PyTorch',
     title: '2D U-Net Brain Tumor MRI Segmentation',
     img: 'screenshots/brain-tumor-unet/test_best.png',
-    desc: '7.76M-param PyTorch U-Net on 3,064 T1-CE MRI slices (233 patients) with leakage-free StratifiedGroupKFold. Test Mean Patient Dice: 0.7275 (educational project, not clinical).',
-    stack: 'PyTorch · h5py · scikit-learn · Apple M4 MPS'
+    desc: '7.76M-param PyTorch U-Net on 3,064 T1-CE MRI slices (233 patients, Figshare) using StratifiedGroupKFold. Held-out test Dice: 0.7275 per patient.',
+    status: 'Glioma Dice (0.62) lags meningioma/pituitary (~0.83). No tumor-free slices in dataset; not clinical.'
   }
 ];
 const grid = document.getElementById('grid');
+const modal = document.getElementById('modal');
 function render(cat) {
-  grid.innerHTML = PROJECTS.filter(p => cat === 'all' || p.cat === cat).map(p => `
-    <article class="card">
+  const list = PROJECTS.filter(p => cat === 'all' || p.cat === cat);
+  grid.innerHTML = list.map((p, i) => `
+    <article class="card" data-idx="${PROJECTS.indexOf(p)}">
       <img src="${p.img}" alt="${p.title}" loading="lazy">
       <div class="card-body">
-        <div class="tag">${p.tag}</div>
+        <div class="meta">${p.tier}</div>
         <h3>${p.title}</h3>
         <p>${p.desc}</p>
-        <div class="stack">${p.stack}</div>
+        <div class="note">${p.status}</div>
       </div>
     </article>
   `).join('');
 }
+grid.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const p = PROJECTS[card.dataset.idx];
+  document.getElementById('m-img').src = p.img;
+  document.getElementById('m-title').textContent = p.title;
+  document.getElementById('m-desc').textContent = p.desc;
+  document.getElementById('m-status').textContent = 'Status / limitations: ' + p.status;
+  modal.showModal();
+});
+document.getElementById('m-close').onclick = () => modal.close();
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
 render('all');
 document.getElementById('filters').addEventListener('click', e => {
   if (!e.target.matches('.chip')) return;

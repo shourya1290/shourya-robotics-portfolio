@@ -1,78 +1,64 @@
-# Shourya Aggarwal — Robotics, Simulation & Automotive Engineering Portfolio
+# Shourya Aggarwal — Engineering Portfolio
 
-**B.Tech Automation & Robotics (USAR, GGSIPU · CGPA 8.51 · Expected May 2029)**
-**Lead Designer — Formula Student Car Society (BAJA SAEINDIA 2027 & SUPRA SAEINDIA 2028)**
-[shouryaagg39@gmail.com](mailto:shouryaagg39@gmail.com) · [LinkedIn](https://www.linkedin.com/in/shourya-aggarwal-0485ab378/) · [1-Page Resume (PDF)](docs/Shourya_Aggarwal_Resume_1Page.pdf) · [Detailed CV (PDF)](docs/Shourya_Aggarwal_CV_Detailed.pdf)
+B.Tech Automation & Robotics, USAR (GGSIPU), Class of 2029.
+Lead Designer — Formula Student Car Society (BAJA SAEINDIA 2027 & SUPRA SAEINDIA 2028).
 
-> Recruiter-ready showcase of robotics simulations, vehicle CAD/digital twins, reinforcement learning, deep learning computer vision, and industrial automation projects. Every screenshot in this repository is a verified capture from real running builds — zero fabricated renders or metrics.
+[shouryaagg39@gmail.com](mailto:shouryaagg39@gmail.com) · [LinkedIn](https://www.linkedin.com/in/shourya-aggarwal-0485ab378/) · [Resume (PDF)](docs/Shourya_Aggarwal_Resume_1Page.pdf) · [CV (PDF)](docs/Shourya_Aggarwal_CV_Detailed.pdf)
 
----
-
-## Quick Navigation
-
-| # | Project | Domain | Stack | Run Locally |
-| ---: | :--- | :--- | :--- | :--- |
-| 1 | [BAJA SAEINDIA 2027 (mBAJA 4WD)](#1-baja-saeindia-2027--mbaja-4wd-off-road-vehicle) | Automotive CAD & Kinematics | Fusion 360, Three.js, React | `npm install && npm run dev` |
-| 2 | [SUPRA SAEINDIA 2028 (IC600 Aero)](#2-supra-saeindia-2028--formula-student-ic600-aero) | Vehicle Dynamics & Digital Twin | Fusion 360, MuJoCo, React | Static Vite Bundle |
-| 3 | [RoboForge 2.0](#3-roboforge-20--multi-vendor-industrial-robot-studio) | Industrial Robotics | React, Three.js, Web Workers | `npm install && npm run dev` |
-| 4 | [RoboLab Suite (`Atlas SLAM` · `Nexus 6-DOF` · `FleetHive 3D`)](#4-robolab-suite--slam-6-dof-arm--multi-amr-swarm) | Robotics & Autonomy | TypeScript, Three.js, Canvas 2D | `npm install && npm run build` |
-| 5 | [Datum Robotics (3D Robotic Lab)](#5-datum-robotics--3d-legged--arm-urdf-playgrounds--ros-2) | Legged/Arm IK & ROS 2 | Three.js, Rapier3D, ROS 2 Jazzy | `npm run dev:legs` / `dev:arm` |
-| 6 | [Robot Playground](#6-robot-playground--multi-robot-lidar--slam) | Multi-Robot Autonomy | React, TypeScript, Python WS | Backend WS / Static Snapshots |
-| 7 | [MuJoCo 3D Lab](#7-mujoco-3d-lab--1000-hz-wasm-physics) | Rigid-Body Sim (WASM) | `@mujoco/mujoco`, Web Workers | `npm install && npm run dev` |
-| 8 | [Line Follower Lab & Maze Solver Lab](#8-line-follower-lab--maze-solver-lab) | Classical Control & Search | TypeScript, 240 Hz Core | `npm run dev:line-follower` |
-| 9 | [ARES-6 Mars Rover Lab](#9-ares-6--autonomous-mars-rover-navigation-lab) | Autonomous Navigation | React 19, R3F, Three.js | `npm install && npm run dev` |
-| 10 | [LithoForge Lab](#10-lithoforge-lab--3d-semiconductor-fabrication) | 3D Process Simulation | React, Three.js, WebSockets | `npm install && npm run dev` |
-| 11 | [Rocket Landing RL](#11-learned-powered-rocket-landing--ppo-vs-cem-vs-pd) | RL & Optimal Control | Python, PyTorch, SB3, Three.js | `pytest` + `gates/check.py` |
-| 12 | [Brain Tumor U-Net](#12-2d-u-net-brain-tumor-mri-segmentation) | Deep Learning / CV | PyTorch, h5py, scikit-learn | `python src/evaluate.py` |
+This repository collects screenshots, technical notes, and links for my CAD, vehicle design, robotics simulation, and ML/control projects. Some underlying code repositories are currently private while being prepared for public release.
 
 ---
 
-## 1. BAJA SAEINDIA 2027 — mBAJA 4WD Off-Road Vehicle
-Lead Designer at the Formula Student Car Society (USAR, GGSIPU) — **active 2027 race focus**.
-- **4130 Chromoly tubular roll cage** (43.8 kg) in Fusion 360 + 23-subassembly parametric master layout (18 global parameters, 48 hardpoints, fully constrained sketches).
-- **Kinematic jointed master assembly:** 61 movable components, 70 native Fusion joints, 11 motion links (CVT → 2-stage spur gearbox → propshaft → diffs → 4 hubs + rack-and-pinion); **101.1 mm** wheel travel; unintended clashes cut **462 → 29** across 1,711 pairs *(remaining 29 scoped as fastener/fit clearances under revision)*.
-- **4WD drivetrain packaging:** Honda GX430T, CVTech Powerbloc 50 CVT (214 mm C/C), custom 2-stage spur gearbox, dog-clutch 1:1 transfer, 3.00:1 diffs, 4130 propshaft (OD 38.1 × 2.0 mm, whirling critical-speed SF = 4.51), targeting 45/55% F/R balance & 300+ mm clearance *(CAD/analytical stage)*.
+## Flagship Projects
 
-| Hero 3/4 View | X-Ray Suspension | Front Double-Wishbone | Rear Double-Wishbone |
+### 1. BAJA SAEINDIA 2027 — mBAJA 4WD Off-Road Vehicle
+*Role: Lead Designer, Formula Student Car Society (active 2027 race focus) · Fusion 360, Three.js*
+
+- Built the 4130 Chromoly tubular roll cage (43.8 kg in CAD before gussets/welds) and organized a 23-subassembly master layout (18 global parameters, 48 hardpoints).
+- Assembled a jointed kinematic master (61 moving parts, 70 Fusion joints, 11 motion links from CVT to hubs and steering rack) covering 101.1 mm of wheel travel; cut interference pairs from 462 down to 29 across 1,711 checked pairs.
+- Packaged a Honda GX430T, CVTech Powerbloc 50 CVT (214 mm center distance), custom 2-stage spur gearbox, dog-clutch transfer, 3.00:1 diffs, and a 4130 propshaft (OD 38.1 × 2.0 mm, whirling critical-speed SF = 4.51). Target balance: 45/55% F/R, 300+ mm clearance.
+- **Current status / limitations:** CAD and analytical packaging stage. 29 interference pairs are still open (mostly fastener/fit clearances under revision), and there is no physical weldment or FEA sign-off yet.
+
+| 3/4 View | X-Ray Suspension | Front Double-Wishbone | Rear Double-Wishbone |
 | :---: | :---: | :---: | :---: |
 | ![Baja Hero](screenshots/baja-sae/baja_live_01_hero.png) | ![Baja X-Ray](screenshots/baja-sae/baja_live_02_xray.png) | ![Baja Front](screenshots/baja-sae/baja_live_04_front_dw.png) | ![Baja Rear](screenshots/baja-sae/baja_live_05_rear_dw.png) |
 
 ---
 
-## 2. SUPRA SAEINDIA 2028 — Formula Student IC600 Aero
-2028 competition target — **8-subsystem, 735-part digital twin** (`217.5 kg` dry / `297.7 kg` wet target, Honda CBR600RR `71.0 kW`, `45.4/54.6%` F/R, Drexler LSD, Hoosier 16×7.5-10 R25B).
-- Matched master hardpoint table (82 points), 0 static interferences across 12 critical pairs, **63.35°** static tilt (> 60° IN11.2.2 target).
-- 14-DOF transient & QSS vehicle dynamics validation (**0.05%** braking energy-conservation error, **1.88%** skidpad parity), analytical aero map (`CL·A = 2.81 m²`, `L/D = 2.47`, pending CFD), Al 7075-T6 pedal box (`SF = 3.72` at `2,000 N`), exported to **MuJoCo MJCF & URDF**.
+### 2. SUPRA SAEINDIA 2028 — Formula Student IC600 Aero
+*2028 competition target · Fusion 360, MuJoCo, URDF, React*
 
-| Chase Telemetry View | Top View |
+- 8-subsystem, 735-part vehicle assembly targeting 217.5 kg dry / 297.7 kg wet, powered by a restricted Honda CBR600RR (71 kW peak), 45.4/54.6% F/R weight split, Drexler LSD, and Hoosier 16×7.5-10 R25B tires.
+- Checked hardpoint alignment against the master table (82 points), static clearance across 12 critical pairs, and static tilt stability (63.35° vs. 60° IN11.2.2 target).
+- Built a 14-DOF transient and QSS lap-time model (energy conservation error 0.05%, skidpad parity 1.88%) with an analytical aero map (`CL·A = 2.81 m²`, `L/D = 2.47`) and Al 7075-T6 pedal-box sizing (SF = 3.72 at 2,000 N). Exported to MuJoCo MJCF and URDF.
+- **Current status / limitations:** Aero numbers come from an analytical map pending 3D CFD validation. No physical chassis build has started yet.
+
+| Chase View | Top View |
 | :---: | :---: |
 | ![FSAE Main](screenshots/fsae-live/live-01-main.png) | ![FSAE Top](screenshots/fsae-live/live-02-top.png) |
 
 ---
 
-## 3. RoboForge 2.0 — Multi-Vendor Industrial Robot Studio
-Multi-robot browser studio where users spawn, teach, and program multiple articulated industrial robots simultaneously from **KUKA, Yaskawa/Motoman, ABB, Fanuc, Franka, and Universal Robots (UR5e)** (25 open-source robot models) with Web Worker kinematics, trajectory planning, and workcell environments.
+### 3. RoboLab Suite — SLAM, 6-DOF Arm & Multi-AMR Swarm
+*TypeScript Monorepo, Three.js, Canvas 2D, Vitest*
 
-![RoboForge 2.0](screenshots/hermes-agent-lab/live-01-roboforge20.png)
+- **Atlas SLAM:** 2D/3D indoor LiDAR occupancy mapping (Bayesian log-odds), EKF localization with Mahalanobis gating, MCL particle filter, A*/Dijkstra/Bug2 planning, and frontier exploration.
+- **Nexus 6-DOF:** Serial arm FK/Jacobian/IK (damped least squares + Rodrigues CCD), RRT* 3D obstacle avoidance, LSPB/Quintic trajectories, and G-Code/URScript export snippets.
+- **FleetHive 3D:** Multi-AMR warehouse scheduling with 4D Space-Time A* reservations, ISO 3691-4 safety stop/slowdown zones, battery charging dispatch, and strategy sweeps (`nearest`, `battery`, `priority`, `auction`).
 
----
-
-## 4. RoboLab Suite — SLAM, 6-DOF Arm & Multi-AMR Swarm
-Three-engine client-side TypeScript monorepo:
-- **Atlas SLAM:** 2D/3D indoor LiDAR occupancy mapping (Bayesian log-odds), Joseph-form EKF w/ Mahalanobis gating, MCL particle filter, A*/Dijkstra/Bug2, and BFS frontier exploration.
-- **Nexus 6-DOF:** Serial manipulator FK/Jacobian/IK (DLS w/ null-space bias & Rodrigues CCD), RRT* 3D planning, LSPB/Quintic trajectories, torque estimator, and G-Code/URScript/MoveIt export.
-- **FleetHive 3D:** Multi-AMR warehouse swarm logistics engine with 4D Space-Time A* reservation tables, ISO 3691-4 safety zones, battery dispatch, and CRN strategy benchmarking.
-
-| Suite Hub | Atlas SLAM | Nexus 6-DOF | FleetHive 3D Swarm |
+| Hub | Atlas SLAM | Nexus 6-DOF | FleetHive 3D |
 | :---: | :---: | :---: | :---: |
 | ![Hub](screenshots/robolab-suite/live-01-hub.png) | ![SLAM](screenshots/robolab-suite/live-04-slam.png) | ![Nexus](screenshots/robolab-suite/live-02-nexus.png) | ![Hive](screenshots/robolab-suite/live-03-hive.png) |
 
 ---
 
-## 5. Datum Robotics — 3D Legged & Arm URDF Playgrounds + ROS 2
-Three.js + Rapier3D + shared URDF playgrounds paired with a **ROS 2 Jazzy** workspace (`rosbridge_suite`, `robot_state_publisher`, golden-parity tests):
-- **Legs Lab:** `Hex-18` hexapod, `Quad-12` quadruped, `Bip-14` humanoid (closed-form 3/6-DOF IK, ZMP preview control, Bézier swing gaits, support polygon, ragdoll fall).
-- **Arm Bench:** `Kestrel-4/5/6` articulated arms & `Gantry-S4` SCARA (DLS IK, manipulability gauges, pick-and-place).
+### 4. Datum Robotics — 3D Legged & Arm URDF Playgrounds + ROS 2
+*Three.js, Rapier3D, URDF, ROS 2 Jazzy, Docker*
+
+- **Legs Lab:** Hex-18 hexapod, Quad-12 quadruped, and Bip-14 humanoid with closed-form leg IK, ZMP preview control, Bézier swing gaits, support polygon display, and Rapier ragdoll fall testing.
+- **Arm Bench:** Kestrel-4/5/6 articulated arms and Gantry-S4 SCARA with DLS IK, manipulability readouts, and pick-and-place scenes.
+- Paired with a ROS 2 Jazzy workspace (`rosbridge_suite`, `robot_state_publisher`, parity tests).
+- **Tradeoff:** Joints are driven kinematically in the browser while Rapier handles world collisions and ragdoll physics rather than full torque-controlled whole-body dynamics.
 
 | Legs Lab | Quad-12 Stairs | Bip-14 Humanoid | Hex-18 X-Ray |
 | :---: | :---: | :---: | :---: |
@@ -80,104 +66,72 @@ Three.js + Rapier3D + shared URDF playgrounds paired with a **ROS 2 Jazzy** work
 
 ---
 
-## 6. Robot Playground — Multi-Robot LiDAR & SLAM
-Interactive 2D multi-robot physics & autonomy playground comparing **Squarobot** (diff-drive), **Home Cleaner** (coverage), **Warehouse AMR** (Mecanum), and **Delivery Rover** (Ackermann) with 10 Hz LiDAR raycasting, occupancy-grid SLAM, odometry drift, and A* autopilot.
+### 5. Powered Rocket Landing — PPO vs. CEM vs. Classical PD
+*Python, PyTorch, Stable-Baselines3, Three.js*
+
+- Planar 3-DOF booster-landing benchmark testing 146-param tanh MLP policies across 30,000 test episodes on identical dynamics (landing box: `|x| ≤ 15 m, |vy| ≤ 4 m/s, |vx| ≤ 2 m/s, |θ| ≤ 5.7°`).
+- **L2 results** (40% min-throttle deadband, 0.15 s lag, 20°/s gimbal limit, wind, sensor noise): **PPO** landed **99.36%–99.99%**, **CEM** landed **99.11%–99.84%** (~700–1,000 kg less fuel), and a val-tuned **PD** baseline landed **25.18%**.
+- **What broke:** Classical PD struggled because it lacked gain scheduling around the 40% minimum-throttle deadband and lag; PPO used noticeably more propellant than CEM and is not formally stability-guaranteed like convex optimization.
+
+![Stress Sweeps](screenshots/rocket-landing-rl/sweeps.png)
+
+---
+
+## Other Projects & Simulations
+
+### RoboForge 2.0 — Multi-Vendor Industrial Robot Studio
+Browser workcell where multiple articulated industrial robots (**KUKA, Yaskawa/Motoman, ABB, Fanuc, Franka, UR5e**; 25 open-source models) can be spawned, taught waypoints, and programmed using Web Worker kinematics.
+
+![RoboForge 2.0](screenshots/roboforge/live-01-roboforge20.png)
+
+### MuJoCo 3D Lab & Line Follower / Maze Solver Labs
+Browser-native 1000 Hz `@mujoco/mujoco` WASM worker (~1.01× RTF) for 3D PID line following and LSRB maze solving, plus 240 Hz TypeScript simulators for spline tracks, PID auto-tuning, and Micromouse (Flood Fill, DFS, A*).
+
+| MuJoCo Line Follower | MuJoCo Line Maze | 240 Hz Line Follower | 240 Hz Grid Maze |
+| :---: | :---: | :---: | :---: |
+| ![MuJoCo LF](screenshots/mujoco-lab/live-01-line-follower.png) | ![MuJoCo Maze](screenshots/mujoco-lab/live-02-line-maze.png) | ![LF](screenshots/robot-labs/line-follower.png) | ![Grid Maze](screenshots/robot-labs/grid-maze.png) |
+
+### Robot Playground — Multi-Robot LiDAR & SLAM
+2D physics playground comparing differential-drive, coverage cleaner, Mecanum warehouse AMR, and Ackermann delivery rover robots with 10 Hz LiDAR raycasting, occupancy mapping, and A* autopilot.
 
 | Squarobot | Home Cleaner | Warehouse AMR | Delivery Rover |
 | :---: | :---: | :---: | :---: |
 | ![Squarobot](screenshots/robot-playground/live-01-squarobot.png) | ![Cleaner](screenshots/robot-playground/live-02-home-cleaner.png) | ![AMR](screenshots/robot-playground/live-03-warehouse-amr.png) | ![Rover](screenshots/robot-playground/live-04-delivery-rover.png) |
 
----
-
-## 7. MuJoCo 3D Lab — 1000 Hz WASM Physics
-Browser-native **1000 Hz `@mujoco/mujoco` WASM** physics worker (~1.01× real-time factor) running a 3D Adaptive PID Line Follower and a 3D LSRB Line Maze Solver with zero backend latency.
-
-| 3D Line Follower | Chase Camera | 3D LSRB Line Maze |
-| :---: | :---: | :---: |
-| ![MuJoCo LF](screenshots/mujoco-lab/live-01-line-follower.png) | ![MuJoCo Chase](screenshots/mujoco-lab/live-03-line-follower-chase.png) | ![MuJoCo Maze](screenshots/mujoco-lab/live-02-line-maze.png) |
-
----
-
-## 8. Line Follower Lab & Maze Solver Lab
-Zero-backend **240 Hz TypeScript** simulators: Catmull-Rom spline & bitmap tracks, back-EMF torque droop, tire slip, PID auto-tune, Web Worker JS mode, plus B1 Line Maze (`L/S/R/B` folding) and B2 Micromouse (Flood Fill, DFS, A* w/ sensor noise & encoder drift).
-
-| Line Follower | Line Maze | Grid Maze (Micromouse) |
-| :---: | :---: | :---: |
-| ![LF](screenshots/robot-labs/line-follower.png) | ![Line Maze](screenshots/robot-labs/line-maze.png) | ![Grid Maze](screenshots/robot-labs/grid-maze.png) |
-
----
-
-## 9. ARES-6 — Autonomous Mars Rover Navigation Lab
-React 19 + Three.js / R3F simulation with C1 Martian heightfield, 6-wheel rocker-bogie kinematics, 1/60 s fixed-timestep physics, 128×128 weighted A* with LOS-checked Chaikin smoothing, occlusion-checked geometric NavCam raycaster (FPV/BBox/Segmentation/Depth), and 1,200 Wh power model.
+### ARES-6 Mars Rover Lab
+React 19 + Three.js / R3F simulation with a Martian heightfield, 6-wheel rocker-bogie kinematics, weighted A* path planning with Chaikin smoothing, geometric NavCam views (FPV/BBox/Seg/Depth), and a 1,200 Wh power model.
 
 | Overview | Chase Segmentation | Mast Depth | Cinema View |
 | :---: | :---: | :---: | :---: |
 | ![Rover Main](screenshots/mars-rover-sim/live-01-main.png) | ![Rover Seg](screenshots/mars-rover-sim/live-02-chase-segment.png) | ![Rover Depth](screenshots/mars-rover-sim/live-03-mast-depth.png) | ![Rover Cinema](screenshots/mars-rover-sim/live-04-cinema.png) |
 
----
+### LithoForge — 3D Semiconductor Fabrication Walkthrough
+Educational 9-stage wafer-to-package 3D simulator (deposition, lithography, etch, doping, M1–M3 interconnects, dicing, 8×8 packaging) with a WebSocket control bridge.
 
-## 10. LithoForge Lab — 3D Semiconductor Fabrication
-Interactive 9-stage wafer-to-package educational 3D simulator (substrate → deposition → photolithography → etch → doping → M1–M3 interconnects → dicing → 8×8 micro-bump packaging → Aethel-X1 explorer) with RFC 6455 WebSocket bridge and automated geometry/protocol tests.
-
-| Cleanroom Overview | Photolithography | Metal Interconnects | Packaging |
+| Cleanroom | Photolithography | Interconnects | Packaging |
 | :---: | :---: | :---: | :---: |
 | ![Litho Main](screenshots/lithoforge/live-01-main.png) | ![Photo](screenshots/lithoforge/live-02-photolithography.png) | ![Interconnects](screenshots/lithoforge/live-03-interconnects.png) | ![Packaging](screenshots/lithoforge/live-04-packaging.png) |
 
----
+### 2D U-Net Brain Tumor MRI Segmentation *(Learning Project)*
+From-scratch PyTorch U-Net (7.76M params, BatchNorm, Soft Dice loss) on 3,064 T1-CE MRI slices (233 patients, Figshare) using `StratifiedGroupKFold` grouped by patient ID. Held-out test Dice: **0.7275** per patient (`Meningioma 0.8289`, `Pituitary 0.8275`, `Glioma 0.6158`).
+- **Limitations:** Glioma Dice lags significantly due to diffuse boundaries; dataset has no healthy tumor-free slices, so this is strictly a learning project and not for clinical use.
 
-## 11. Learned Powered Rocket Landing — PPO vs. CEM vs. PD
-Planar 3-DOF reusable-booster landing benchmark evaluating **146-param tanh MLP policies** across **30,000 sealed Monte Carlo episodes** (landing box: `|x| ≤ 15 m, |vy| ≤ 4 m/s, |vx| ≤ 2 m/s, |θ| ≤ 5.7°`).
-- **PPO L2:** **99.36%–99.99%** landed (0 vertical/tilt/spin failures across 30,000 episodes).
-- **CEM L2:** **99.11%–99.84%** landed (~700–1,000 kg less propellant than PPO).
-- **Classical PD L2 (val-tuned):** **25.18%** landed (40% min-throttle deadband + 0.15 s lag + 20°/s gimbal limit).
-
-| Stress Sweeps |
-| :---: |
-| ![Sweeps](screenshots/rocket-landing-rl/sweeps.png) |
-
----
-
-## 12. 2D U-Net Brain Tumor MRI Segmentation
-From-scratch PyTorch 2D U-Net (`7.76M` params, BatchNorm, Soft Dice loss) trained on `3,064` T1-CE MRI slices (`233` patients, Figshare) with leakage-free **StratifiedGroupKFold** merging 18 patient-ID suffix-variant groups. *Educational learning project — not a medical device.*
-- **Held-out test set (440 slices, 32 patients):** Mean Patient Dice **`0.7275`**, Mean Slice Dice **`0.7302`** (`Meningioma 0.8289`, `Pituitary 0.8275`, `Glioma 0.6158`).
-
-| Training Curves | Best Case | Median Case | Worst Case (Failure Analysis) |
+| Training Curves | Best Case | Median Case | Worst Case |
 | :---: | :---: | :---: | :---: |
 | ![Curves](screenshots/brain-tumor-unet/phase3_training_curves.png) | ![Best](screenshots/brain-tumor-unet/test_best.png) | ![Median](screenshots/brain-tumor-unet/test_median.png) | ![Worst](screenshots/brain-tumor-unet/test_worst.png) |
 
----
-
-## Additional Mechanical, Robotics & Aerospace CAD
-- **6-DOF Robotic Arm (Fusion 360)** — Articulated manipulator with constrained revolute joints & kinematics.
+### Additional CAD & Hardware Work
+- **6-DOF Robotic Arm (Fusion 360)** — Articulated manipulator with constrained revolute joints and kinematics.
 - **3D V6 Engine Assembly *(Year 1, Semester 1)*** — Complete reciprocating engine CAD assembly.
-- **Four-Tendon-Driven Octopus Tentacle Robotic Arm** — Bio-inspired compliant continuum arm.
-- **Modular Conveyor System** — Expandable automation conveyor belt CAD assembly.
+- **Four-Tendon-Driven Octopus Tentacle Arm** — Bio-inspired compliant continuum arm CAD design.
+- **Modular Conveyor System** — Expandable conveyor belt assembly for robotic workcells.
 - **Autonomous Fixed-Wing UAV Concept** & **OpenRocket Flight Simulation**.
 - **Toyota Supra Concept Design** & **Hybrid Cycloidal–Planetary Drive**.
+- **Hardware:** 16-ch Line Follower (Arduino Nano, TB6612FNG — 2nd Place, USAR), Micromouse (Pico W, custom PCB), 6+ custom PCBs incl. 14-ch TX/RX board (2-layer, Arduino Nano).
 
 ---
 
-## How to Run Any Project Locally (Recruiter Quickstart)
-
-Prerequisites: **Node.js 20+** (for web/3D sims), **Python 3.11+** (for RL/ML projects).
-
-```bash
-# Clone any standalone project repo (e.g., robolab-suite, datum-robotics, robot-labs)
-git clone https://github.com/shourya1290/<repo-name>.git
-cd <repo-name>
-
-# For TypeScript / Three.js / Vite simulations:
-npm install
-npm run build
-npm run preview   # Opens local production build in browser
-
-# For Python RL / ML projects (rocket-landing-rl, brain-tumor-unet):
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-pytest -q
-```
-
-To preview this static recruiter portal locally:
+## Previewing This Page Locally
 ```bash
 python3 -m http.server 8080
 # Open http://localhost:8080
