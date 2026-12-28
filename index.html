@@ -123,7 +123,7 @@
   <nav class="links">
     <a href="docs/Shourya_Aggarwal_Resume_1Page.pdf">Resume (PDF)</a>
     <a href="docs/Shourya_Aggarwal_CV_Detailed.pdf">Detailed CV (PDF)</a>
-    <a href="README.md">README / Notes</a>
+    <a href="https://github.com/shourya1290/shourya-robotics-portfolio#readme">README / Notes</a>
     <a href="mailto:shouryaagg39@gmail.com">shouryaagg39@gmail.com</a>
     <a href="https://www.linkedin.com/in/shourya-aggarwal-0485ab378/">LinkedIn</a>
     <a href="https://github.com/shourya1290">GitHub</a>
@@ -148,7 +148,10 @@
   <div class="modal-body">
     <div class="modal-head">
       <h3 id="m-title" style="margin:0;color:#0f2a4a;"></h3>
-      <button class="close-btn" id="m-close">Close</button>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a id="m-repo" class="close-btn" href="#" target="_blank" rel="noopener" style="text-decoration:none;background:#1d4e89;display:none;">View Repo</a>
+        <button class="close-btn" id="m-close">Close</button>
+      </div>
     </div>
     <p id="m-desc" style="margin:8px 0 6px;font-size:0.9rem;color:#36404a;"></p>
     <p id="m-status" style="margin:0;font-size:0.82rem;color:#58626d;"></p>
@@ -175,15 +178,17 @@ const PROJECTS = [
     cat: 'robotics', tier: 'Flagship · TypeScript Monorepo',
     title: 'RoboLab Suite (Atlas · Nexus · FleetHive 3D)',
     img: 'screenshots/robolab-suite/live-03-hive.png',
+    repo: 'https://github.com/shourya1290/robolab-suite',
     desc: 'Atlas 2D/3D LiDAR SLAM (log-odds, EKF, MCL), Nexus 6-DOF (DLS IK, RRT*, G-Code/URScript export), and FleetHive 3D multi-AMR scheduling (4D Space-Time A*, ISO 3691-4 zones).',
-    status: 'Browser simulator with Vitest unit checks; code repo currently private.'
+    status: 'Public MIT-licensed TypeScript monorepo with Vitest unit checks.'
   },
   {
     cat: 'robotics', tier: 'Flagship · ROS 2 Jazzy',
     title: 'Datum Robotics (Legs & Arm Bench)',
     img: 'screenshots/datum-robotics/live-01-legs-lab.png',
+    repo: 'https://github.com/shourya1290/datum-robotics',
     desc: 'Hex-18, Quad-12, Bip-14 humanoid (ZMP preview control, Bézier gaits) and Kestrel-4/5/6, SCARA arms sharing URDFs with a ROS 2 Jazzy rosbridge workspace.',
-    status: 'Kinematic joint drive in browser; Rapier3D handles world collisions and ragdoll falls.'
+    status: 'Public MIT-licensed repo. Kinematic joint drive in browser; Rapier3D handles world collisions and ragdoll falls.'
   },
   {
     cat: 'ml', tier: 'Flagship · PyTorch / RL',
@@ -210,8 +215,9 @@ const PROJECTS = [
     cat: 'robotics', tier: 'Control & Search · 240 Hz',
     title: 'Line Follower Lab & Maze Solver Lab',
     img: 'screenshots/robot-labs/line-follower.png',
+    repo: 'https://github.com/shourya1290/robot-labs',
     desc: '240 Hz TypeScript simulators: Catmull-Rom tracks, PID auto-tune, tire slip, B1 Line Maze (L/S/R/B folding), and B2 Micromouse (Flood Fill, DFS, A*).',
-    status: 'Client-side simulator matching physical Arduino/Pico W builds.'
+    status: 'Public MIT-licensed client-side simulator matching physical Arduino/Pico W builds.'
   },
   {
     cat: 'robotics', tier: 'Multi-Robot 2D',
@@ -266,6 +272,13 @@ grid.addEventListener('click', e => {
   document.getElementById('m-title').textContent = p.title;
   document.getElementById('m-desc').textContent = p.desc;
   document.getElementById('m-status').textContent = 'Status / limitations: ' + p.status;
+  const repoBtn = document.getElementById('m-repo');
+  if (p.repo) {
+    repoBtn.href = p.repo;
+    repoBtn.style.display = 'inline-block';
+  } else {
+    repoBtn.style.display = 'none';
+  }
   modal.showModal();
 });
 document.getElementById('m-close').onclick = () => modal.close();
