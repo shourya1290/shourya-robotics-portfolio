@@ -66,7 +66,7 @@ This repository collects screenshots, technical notes, and links for my CAD, veh
 
 ---
 
-### 5. Powered Rocket Landing — PPO vs. CEM vs. Classical PD
+### 5. Powered Rocket Landing — PPO vs. CEM vs. Classical PD *(demo screenshots; code private)*
 *Python, PyTorch, Stable-Baselines3, Three.js*
 
 - Planar 3-DOF booster-landing benchmark testing 146-param tanh MLP policies across 30,000 test episodes on identical dynamics (landing box: `|x| ≤ 15 m, |vy| ≤ 4 m/s, |vx| ≤ 2 m/s, |θ| ≤ 5.7°`).
@@ -79,7 +79,7 @@ This repository collects screenshots, technical notes, and links for my CAD, veh
 
 ## Other Projects & Simulations
 
-### RoboForge 2.0 — Multi-Vendor Industrial Robot Studio
+### RoboForge 2.0 — Multi-Vendor Industrial Robot Studio *(demo screenshots; code private)*
 Browser workcell where multiple articulated industrial robots (**KUKA, Yaskawa/Motoman, ABB, Fanuc, Franka, UR5e**; 25 open-source models) can be spawned, taught waypoints, and programmed using Web Worker kinematics.
 
 ![RoboForge 2.0](screenshots/roboforge/live-01-roboforge20.png)
@@ -91,28 +91,28 @@ Browser-native 1000 Hz `@mujoco/mujoco` WASM worker (~1.01× RTF) for 3D PID lin
 | :---: | :---: | :---: | :---: |
 | ![MuJoCo LF](screenshots/mujoco-lab/live-01-line-follower.png) | ![MuJoCo Maze](screenshots/mujoco-lab/live-02-line-maze.png) | ![LF](screenshots/robot-labs/line-follower.png) | ![Grid Maze](screenshots/robot-labs/grid-maze.png) |
 
-### Robot Playground — Multi-Robot LiDAR & SLAM
+### Robot Playground — Multi-Robot LiDAR & SLAM *(demo screenshots; code private)*
 2D physics playground comparing differential-drive, coverage cleaner, Mecanum warehouse AMR, and Ackermann delivery rover robots with 10 Hz LiDAR raycasting, occupancy mapping, and A* autopilot.
 
 | Squarobot | Home Cleaner | Warehouse AMR | Delivery Rover |
 | :---: | :---: | :---: | :---: |
 | ![Squarobot](screenshots/robot-playground/live-01-squarobot.png) | ![Cleaner](screenshots/robot-playground/live-02-home-cleaner.png) | ![AMR](screenshots/robot-playground/live-03-warehouse-amr.png) | ![Rover](screenshots/robot-playground/live-04-delivery-rover.png) |
 
-### ARES-6 Mars Rover Lab
+### ARES-6 Mars Rover Lab *(demo screenshots; code private)*
 React 19 + Three.js / R3F simulation with a Martian heightfield, 6-wheel rocker-bogie kinematics, weighted A* path planning with Chaikin smoothing, geometric NavCam views (FPV/BBox/Seg/Depth), and a 1,200 Wh power model.
 
 | Overview | Chase Segmentation | Mast Depth | Cinema View |
 | :---: | :---: | :---: | :---: |
 | ![Rover Main](screenshots/mars-rover-sim/live-01-main.png) | ![Rover Seg](screenshots/mars-rover-sim/live-02-chase-segment.png) | ![Rover Depth](screenshots/mars-rover-sim/live-03-mast-depth.png) | ![Rover Cinema](screenshots/mars-rover-sim/live-04-cinema.png) |
 
-### LithoForge — 3D Semiconductor Fabrication Walkthrough
+### LithoForge — 3D Semiconductor Fabrication Walkthrough *(demo screenshots; code private)*
 Educational 9-stage wafer-to-package 3D simulator (deposition, lithography, etch, doping, M1–M3 interconnects, dicing, 8×8 packaging) with a WebSocket control bridge.
 
 | Cleanroom | Photolithography | Interconnects | Packaging |
 | :---: | :---: | :---: | :---: |
 | ![Litho Main](screenshots/lithoforge/live-01-main.png) | ![Photo](screenshots/lithoforge/live-02-photolithography.png) | ![Interconnects](screenshots/lithoforge/live-03-interconnects.png) | ![Packaging](screenshots/lithoforge/live-04-packaging.png) |
 
-### 2D U-Net Brain Tumor MRI Segmentation *(Learning Project)*
+### 2D U-Net Brain Tumor MRI Segmentation *(learning project; code private)*
 From-scratch PyTorch U-Net (7.76M params, BatchNorm, Soft Dice loss) on 3,064 T1-CE MRI slices (233 patients, Figshare) using `StratifiedGroupKFold` grouped by patient ID. Held-out test Dice: **0.7275** per patient (`Meningioma 0.8289`, `Pituitary 0.8275`, `Glioma 0.6158`).
 - **Limitations:** Glioma Dice lags significantly due to diffuse boundaries; dataset has no healthy tumor-free slices, so this is strictly a learning project and not for clinical use.
 
@@ -136,3 +136,6 @@ From-scratch PyTorch U-Net (7.76M params, BatchNorm, Soft Dice loss) on 3,064 T1
 python3 -m http.server 8080
 # Open http://localhost:8080
 ```
+
+## License
+MIT — see [LICENSE](LICENSE).
