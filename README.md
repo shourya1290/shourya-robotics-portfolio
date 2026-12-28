@@ -3,7 +3,7 @@
 B.Tech Automation & Robotics, USAR (GGSIPU), Class of 2029.
 Lead Designer — Formula Student Car Society (BAJA SAEINDIA 2027 & SUPRA SAEINDIA 2028).
 
-[shouryaagg39@gmail.com](mailto:shouryaagg39@gmail.com) · [LinkedIn](https://www.linkedin.com/in/shourya-aggarwal-0485ab378/) · [Resume (PDF)](docs/Shourya_Aggarwal_Resume_1Page.pdf) · [CV (PDF)](docs/Shourya_Aggarwal_CV_Detailed.pdf)
+[shouryaagg39@gmail.com](mailto:shouryaagg39@gmail.com) · [LinkedIn](https://www.linkedin.com/in/shourya-aggarwal-0485ab378/) · [Live Portal](https://shourya1290.github.io/shourya-robotics-portfolio/) · [Resume (PDF)](docs/Shourya_Aggarwal_Resume_1Page.pdf) · [CV (PDF)](docs/Shourya_Aggarwal_CV_Detailed.pdf)
 
 This repository collects screenshots, technical notes, and links for my CAD, vehicle design, robotics simulation, and ML/control projects. Some underlying code repositories are currently private while being prepared for public release.
 
@@ -39,7 +39,7 @@ This repository collects screenshots, technical notes, and links for my CAD, veh
 
 ---
 
-### 3. RoboLab Suite — SLAM, 6-DOF Arm & Multi-AMR Swarm
+### 3. [RoboLab Suite](https://github.com/shourya1290/robolab-suite) — SLAM, 6-DOF Arm & Multi-AMR Swarm
 *TypeScript Monorepo, Three.js, Canvas 2D, Vitest*
 
 - **Atlas SLAM:** 2D/3D indoor LiDAR occupancy mapping (Bayesian log-odds), EKF localization with Mahalanobis gating, MCL particle filter, A*/Dijkstra/Bug2 planning, and frontier exploration.
@@ -52,7 +52,7 @@ This repository collects screenshots, technical notes, and links for my CAD, veh
 
 ---
 
-### 4. Datum Robotics — 3D Legged & Arm URDF Playgrounds + ROS 2
+### 4. [Datum Robotics](https://github.com/shourya1290/datum-robotics) — 3D Legged & Arm URDF Playgrounds + ROS 2
 *Three.js, Rapier3D, URDF, ROS 2 Jazzy, Docker*
 
 - **Legs Lab:** Hex-18 hexapod, Quad-12 quadruped, and Bip-14 humanoid with closed-form leg IK, ZMP preview control, Bézier swing gaits, support polygon display, and Rapier ragdoll fall testing.
@@ -84,7 +84,7 @@ Browser workcell where multiple articulated industrial robots (**KUKA, Yaskawa/M
 
 ![RoboForge 2.0](screenshots/roboforge/live-01-roboforge20.png)
 
-### MuJoCo 3D Lab & Line Follower / Maze Solver Labs
+### MuJoCo 3D Lab & [Line Follower / Maze Solver Labs](https://github.com/shourya1290/robot-labs)
 Browser-native 1000 Hz `@mujoco/mujoco` WASM worker (~1.01× RTF) for 3D PID line following and LSRB maze solving, plus 240 Hz TypeScript simulators for spline tracks, PID auto-tuning, and Micromouse (Flood Fill, DFS, A*).
 
 | MuJoCo Line Follower | MuJoCo Line Maze | 240 Hz Line Follower | 240 Hz Grid Maze |
